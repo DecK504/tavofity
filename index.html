@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavofity: un tema para tu Spotify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --noche:#05152f; --panel:rgba(5,21,47,.86); --texto:#fff; --suave:#c4d6ee; --linea:#24508f; --acento:#2a9dff; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--noche); color:var(--texto); font-family:'Figtree',system-ui,sans-serif; line-height:1.65; font-size:1.05rem; }
+  body::before {
+    content:""; position:fixed; inset:0; z-index:-1;
+    background:linear-gradient(rgba(5,21,47,.35), rgba(5,21,47,.55)), url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20150%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Crect%20width=%22300%22%20height=%22150%22%20fill=%22%23fff%22/%3E%3Crect%20width=%22300%22%20height=%2250%22%20fill=%22%230073cf%22/%3E%3Crect%20y=%22100%22%20width=%22300%22%20height=%2250%22%20fill=%22%230073cf%22/%3E%3Cpolygon%20fill=%22%230073cf%22%20points=%22150.00,68.00%20151.70,72.65%20156.66,72.84%20152.76,75.90%20154.11,80.66%20150.00,77.90%20145.89,80.66%20147.24,75.90%20143.34,72.84%20148.30,72.65%22/%3E%3Cpolygon%20fill=%22%230073cf%22%20points=%22134.00,60.00%20135.70,64.65%20140.66,64.84%20136.76,67.90%20138.11,72.66%20134.00,69.90%20129.89,72.66%20131.24,67.90%20127.34,64.84%20132.30,64.65%22/%3E%3Cpolygon%20fill=%22%230073cf%22%20points=%22166.00,60.00%20167.70,64.65%20172.66,64.84%20168.76,67.90%20170.11,72.66%20166.00,69.90%20161.89,72.66%20163.24,67.90%20159.34,64.84%20164.30,64.65%22/%3E%3Cpolygon%20fill=%22%230073cf%22%20points=%22134.00,76.00%20135.70,80.65%20140.66,80.84%20136.76,83.90%20138.11,88.66%20134.00,85.90%20129.89,88.66%20131.24,83.90%20127.34,80.84%20132.30,80.65%22/%3E%3Cpolygon%20fill=%22%230073cf%22%20points=%22166.00,76.00%20167.70,80.65%20172.66,80.84%20168.76,83.90%20170.11,88.66%20166.00,85.90%20161.89,88.66%20163.24,83.90%20159.34,80.84%20164.30,80.65%22/%3E%3C/svg%3E") center / cover no-repeat;
+  }
+  main { max-width:860px; margin:0 auto; padding:40px 18px 64px; }
+  h1, h2, h3 { font-family:'Bricolage Grotesque',sans-serif; line-height:1.05; letter-spacing:-.02em; }
+  .panel { background:var(--panel); border:1px solid var(--linea); border-radius:22px; padding:32px; margin-bottom:22px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+
+  .portada h1 { font-weight:800; font-size:clamp(3.4rem,13vw,7rem); }
+  .portada p { color:var(--suave); font-size:1.2rem; max-width:44ch; margin:16px 0 26px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; background:var(--acento); color:#04122b; border:0; border-radius:999px; padding:13px 26px; }
+  .btn:hover { background:#6bbcff; }
+  .btn .ico { width:22px; height:22px; flex:none; }
+  a:focus-visible, button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+
+  .player { display:grid; grid-template-columns:170px 1fr; gap:10px; background:#0f0b22; padding:10px; border-radius:18px; border:1px solid var(--linea); }
+  .lado { padding:12px; color:#b9b4d0; font-size:.92rem; }
+  .lado b { display:block; color:#fff; margin-bottom:8px; }
+  .lado span { display:block; padding:5px 0; }
+  .vista { background:#15112b; border-radius:14px; padding:20px; }
+  .vista h3 { font-size:1.3rem; margin-bottom:12px; }
+  .fila { display:grid; grid-template-columns:26px 1fr auto; gap:12px; padding:8px 10px; border-radius:8px; color:#b9b4d0; }
+  .fila b { color:#fff; font-weight:600; }
+  .fila.on { background:#2a2450; }
+  .barra { display:flex; align-items:center; gap:14px; margin-top:16px; color:#b9b4d0; font-size:.9rem; }
+  .play { width:40px; height:40px; border-radius:50%; background:#ff7a00; }
+  .prog { flex:1; height:4px; background:#3d3566; border-radius:4px; overflow:hidden; }
+  .prog i { display:block; width:38%; height:100%; background:#ff7a00; }
+
+  h2 { font-size:clamp(1.8rem,5vw,2.5rem); margin-bottom:6px; }
+  .sub { color:var(--suave); margin-bottom:26px; }
+  ol { list-style:none; padding:0; counter-reset:paso; }
+  ol > li { counter-increment:paso; position:relative; padding:0 0 26px 62px; border-left:2px solid var(--linea); margin-left:20px; }
+  ol > li:last-child { border-left-color:transparent; padding-bottom:0; }
+  ol > li::before { content:counter(paso); position:absolute; left:-21px; top:-2px; width:40px; height:40px; border-radius:50%; background:var(--acento); color:#04122b; font-weight:700; display:grid; place-items:center; font-family:'Bricolage Grotesque',sans-serif; font-size:1.2rem; }
+  ol h3 { font-size:1.3rem; margin-bottom:4px; }
+  ol p { color:var(--suave); }
+  kbd { background:#14386f; border:1px solid var(--linea); border-bottom-width:3px; border-radius:6px; padding:1px 8px; font-family:inherit; font-weight:600; color:#fff; }
+  code { font-family:ui-monospace,Consolas,monospace; }
+  .cmd { display:flex; gap:8px; margin-top:12px; background:#081f45; border:1px solid var(--linea); border-radius:12px; padding:6px; }
+  .cmd code { flex:1; overflow-x:auto; white-space:nowrap; padding:11px 12px; font-size:.88rem; }
+  .cmd .btn { border-radius:8px; padding:0 18px; }
+  .aviso { margin-top:22px; padding:14px 16px; border-left:4px solid var(--acento); background:#081f45; border-radius:0 10px 10px 0; color:var(--suave); font-size:.97rem; }
+  .aviso b { color:#fff; }
+
+  .contacto { text-align:center; border-color:var(--acento); }
+  .contacto p { color:var(--suave); max-width:48ch; margin:8px auto 22px; }
+  .botones { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .wa { background:#25d366; color:#04230f; } .wa:hover { background:#52e58b; }
+  .wa .h { fill:#25d366; } .wa:hover .h { fill:#52e58b; }
+  .tt { background:#fff; color:#000; } .tt:hover { background:#e6e6e6; }
+
+  footer { color:#fff; text-align:center; font-size:.9rem; text-shadow:0 1px 6px #000; }
+
+  @media (max-width:640px) {
+    .panel { padding:22px 18px; }
+    .player { grid-template-columns:1fr; } .lado { display:none; }
+    ol > li { padding-left:54px; }
+    .cmd { flex-direction:column; } .cmd .btn { padding:12px; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="panel portada">
+    <h1>Tavofity</h1>
+    <p>Cambia el aspecto de tu Spotify de la computadora. Gratis y se instala en un minuto.</p>
+    <a class="btn" href="#instalar">Cómo instalarlo</a>
+  </header>
+
+  <section class="panel" aria-label="Así se ve">
+    <div class="player">
+      <div class="lado"><b>Tu biblioteca</b><span>Playlists</span><span>Artistas</span><span>Álbumes</span><span>Descargas</span></div>
+      <div class="vista">
+        <h3>Para manejar de noche</h3>
+        <div class="fila on"><span>1</span><b>Carretera sin fin</b><span>3:42</span></div>
+        <div class="fila"><span>2</span><b>Luces de la ciudad</b><span>4:05</span></div>
+        <div class="fila"><span>3</span><b>Motor encendido</b><span>2:58</span></div>
+        <div class="barra"><span class="play" role="img" aria-label="Reproducir"></span><div class="prog"><i></i></div><span>1:24</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="instalar">
+    <h2>Cómo instalarlo</h2>
+    <p class="sub">Solo funciona en Windows, con Spotify de escritorio. Sigue los pasos en orden.</p>
+    <ol>
+      <li>
+        <h3>Ten el Spotify de escritorio</h3>
+        <p>Descárgalo de <b>spotify.com/download</b>, instálalo, inicia sesión y ciérralo. Si tienes el de la Microsoft Store también puede funcionar, mira la nota al final.</p>
+      </li>
+      <li>
+        <h3>Abre PowerShell</h3>
+        <p>Presiona la tecla <kbd>Windows</kbd>, escribe <b>PowerShell</b> y presiona <kbd>Enter</kbd>. Se abre una ventana azul o negra. Es normal.</p>
+      </li>
+      <li>
+        <h3>Copia y pega el comando</h3>
+        <p>Toca el botón para copiarlo. En la ventana de PowerShell, haz clic derecho (así se pega) y presiona <kbd>Enter</kbd>.</p>
+        <div class="cmd">
+          <code id="cmd">iwr -useb https://raw.githubusercontent.com/DecK504/tavofity/main/install.ps1 | iex</code>
+          <button type="button" class="btn" id="copiar">Copiar</button>
+        </div>
+      </li>
+      <li>
+        <h3>Espera y abre Spotify</h3>
+        <p>Deja que termine hasta que diga <b>Listo</b>. Luego abre Spotify y ya tiene el tema.</p>
+      </li>
+    </ol>
+    <div class="aviso">
+      <b>¿Spotify de la Microsoft Store?</b> Puede funcionar, pero el tema se quita cada vez que cierras Spotify. El instalador crea un acceso en tu escritorio llamado <b>Spotify con Tavofity</b>. Ábrelo siempre desde ahí.
+    </div>
+    <div class="aviso">
+      <b>Para quitarlo:</b> en PowerShell escribe <code>spicetify restore</code> y presiona Enter. Tu Spotify vuelve a como estaba.
+    </div>
+  </section>
+
+  <section class="panel contacto" id="ayuda">
+    <h2>¿No pudiste instalarlo?</h2>
+    <p>No te preocupes. Escríbele al admin y te ayuda. Cuéntale qué mensaje te salió en la ventana.</p>
+    <div class="botones">
+      <a class="btn wa" href="https://wa.me/50431459422" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path class="h" d="M8.4 7.4c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.5 1.9 2.6 2.4.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.3.3.3.5 0 .9-.7 1.8-1.7 2-2.6.5-6.7-2.6-7.4-5.6-.1-.9.1-1.8.6-2.7z"/></svg>WhatsApp</a>
+      <a class="btn tt" href="https://www.tiktok.com/@deck_c7?_r=1&_t=ZS-9CNEbSVlQ9w" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+    </div>
+  </section>
+
+  <footer>Tavofity no es oficial ni tiene relación con Spotify.<br> Desarrollador Independiente.</footer>
+</main>
+<script>
+  document.getElementById('copiar').addEventListener('click', function () {
+    var btn = this;
+    navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function () {
+      btn.textContent = 'Copiado';
+      setTimeout(function () { btn.textContent = 'Copiar'; }, 1800);
+    });
+  });
+</script>
+</body>
+</html>

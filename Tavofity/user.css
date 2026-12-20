@@ -1,0 +1,21 @@
+/* Tavofity: retoques sobre los colores de color.ini */
+.main-view-container { border-radius: 16px; }
+.Root__nav-bar { border-right: 1px solid var(--spice-misc); }
+
+.main-playButton-PlayButton,
+.main-playButton-PlayButton:hover {
+  background-color: var(--spice-button) !important;
+}
+
+.main-trackList-trackListRow:hover {
+  background-color: var(--spice-highlight) !important;
+  border-radius: 8px;
+}
+
+/* Modo compacto: Ctrl+Alt+T (lo activa la extensión tavofity.js) */
+body.tavofity-compact .main-trackList-trackListRow {
+  height: 36px;
+}
+body.tavofity-compact .main-card-card {
+  padding: 8px;
+}
